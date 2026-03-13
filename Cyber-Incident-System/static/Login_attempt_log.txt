@@ -1,0 +1,6 @@
+Date: 13-03-2026
+User Account: employee01
+IP Address: 192.168.45.22
+Attempts: 15 failed login attempts
+Action Taken: Account temporarily locked
+Security Alert: Possible brute force attack

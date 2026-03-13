@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Report Cyber Incident</title>
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<div class="form-box">
+
+<h2>Report Cyber Incident</h2>
+
+<form action="/submit_incident" method="POST" enctype="multipart/form-data">
+
+<input type="text" name="title" placeholder="Incident Title" required>
+
+<textarea name="description" placeholder="Incident Description"></textarea>
+
+<select name="severity">
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+<option>Critical</option>
+</select>
+
+<label>Upload Evidence</label>
+
+<input type="file" name="evidence">
+
+<button type="submit">Submit Incident</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

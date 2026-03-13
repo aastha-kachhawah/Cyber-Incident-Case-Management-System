@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Cyber Incident Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<h1>Cyber Security Incident Dashboard</h1>
+
+<div class="stats">
+
+<div class="card">
+<h3>Total Incidents</h3>
+<p>{{ incidents|length }}</p>
+</div>
+
+<div class="card">
+<h3>Open Cases</h3>
+<p>{{ incidents|selectattr("status","equalto","Open")|list|length }}</p>
+</div>
+
+<div class="card">
+<h3>Critical Alerts</h3>
+<p>{{ incidents|selectattr("severity","equalto","Critical")|list|length }}</p>
+</div>
+
+</div>
+
+<a href="/report">Report New Incident</a>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Description</th>
+<th>Severity</th>
+<th>Status</th>
+</tr>
+
+{% for incident in incidents %}
+
+<tr>
+
+<td>{{incident.id}}</td>
+
+<td>{{incident.title}}</td>
+
+<td>{{incident.description}}</td>
+
+<td class="{{incident.severity}}">
+{{incident.severity}}
+</td>
+
+<td>{{incident.status}}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>
